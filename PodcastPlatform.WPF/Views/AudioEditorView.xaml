@@ -1,0 +1,200 @@
+﻿<UserControl x:Class="PodcastPlatform.WPF.Views.AudioEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PodcastPlatform.WPF.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+
+    <UserControl.Resources>
+        <Style x:Key="PanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000" 
+                                     Direction="270" 
+                                     ShadowDepth="2" 
+                                     BlurRadius="10" 
+                                     Opacity="0.08"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#3B82F6"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#6B7280"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- Заголовок -->
+        <TextBlock Text="Запись и редактирование аудио" 
+                   FontSize="24" 
+                   FontWeight="Bold" 
+                   Margin="0,0,0,20"/>
+
+        <!-- Панель записи -->
+        <Border Style="{StaticResource PanelStyle}">
+            <StackPanel>
+                <TextBlock Text="Запись аудио" 
+                          FontSize="18" 
+                          FontWeight="SemiBold" 
+                          Margin="0,0,0,16"/>
+
+                <!-- Кнопки управления записью -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                    <Button Style="{StaticResource PrimaryButton}"
+                            Content="🔴 Начать запись"
+                            Command="{Binding StartRecordingCommand}"/>
+
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Content="⏹ Остановить"
+                            Command="{Binding StopRecordingCommand}"/>
+
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Content="📂 Импортировать"
+                            Command="{Binding ImportAudioCommand}"/>
+                </StackPanel>
+
+                <!-- Статус записи -->
+                <Border Background="#F8FAFC" 
+                        Padding="12" 
+                        CornerRadius="6"
+                        BorderBrush="#E2E8F0"
+                        BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="{Binding RecordingStatusText}" 
+                                  FontWeight="Medium"
+                                  Foreground="#3B82F6"/>
+                        <TextBlock Text="{Binding StatusMessage}" 
+                                  Foreground="#6B7280"
+                                  Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Визуализация волны (placeholder) -->
+                <Border Height="120" 
+                        Background="#EEF2FF"
+                        CornerRadius="8"
+                        BorderBrush="#E2E8F0"
+                        BorderThickness="1"
+                        Margin="0,16,0,0">
+                    <StackPanel HorizontalAlignment="Center" 
+                               VerticalAlignment="Center">
+                        <TextBlock Text="🎧" FontSize="32"/>
+                        <TextBlock Text="Аудиовизуализация" 
+                                  FontSize="14"
+                                  Foreground="#6B7280"
+                                  Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Панель редактирования -->
+        <Border Style="{StaticResource PanelStyle}">
+            <StackPanel>
+                <TextBlock Text="Редактирование" 
+                          FontSize="18" 
+                          FontWeight="SemiBold" 
+                          Margin="0,0,0,16"/>
+
+                <!-- Информация о файле -->
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" 
+                              Text="Файл:" 
+                              FontWeight="Medium"
+                              Margin="0,0,12,8"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" 
+                              Text="{Binding FileName}"
+                              Foreground="#6B7280"
+                              Margin="0,0,0,8"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" 
+                              Text="Длительность:" 
+                              FontWeight="Medium"
+                              Margin="0,0,12,0"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" 
+                              Text="{Binding FormattedDuration}"
+                              Foreground="#6B7280"/>
+                </Grid>
+
+                <!-- Инструменты редактирования -->
+                <WrapPanel Margin="0,16,0,0">
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Content="✂️ Обрезать"
+                            Command="{Binding TrimAudioCommand}"
+                            Margin="0,0,8,8"/>
+
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Content="🔗 Склеить"
+                            Command="{Binding ConcatenateAudioCommand}"
+                            Margin="0,0,8,8"/>
+
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Content="🎚️ Шумоподавление"
+                            Command="{Binding ApplyNoiseReductionCommand}"
+                            Margin="0,0,8,8"/>
+
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Content="🔊 Нормализация"
+                            Command="{Binding NormalizeVolumeCommand}"
+                            Margin="0,0,8,8"/>
+
+                    <Button Style="{StaticResource PrimaryButton}"
+                            Content="💾 Экспорт"
+                            Command="{Binding ExportCommand}"
+                            Margin="0,0,0,8"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Панель сохранения -->
+        <Border Style="{StaticResource PanelStyle}">
+            <StackPanel>
+                <TextBlock Text="Сохранить как черновик" 
+                          FontSize="18" 
+                          FontWeight="SemiBold" 
+                          Margin="0,0,0,8"/>
+
+                <TextBlock Text="После сохранения вы сможете добавить метаданные на странице &quot;Эпизоды&quot;." 
+                          Foreground="#6B7280"
+                          TextWrapping="Wrap"
+                          Margin="0,0,0,16"/>
+
+                <Button Style="{StaticResource PrimaryButton}"
+                        Content="💾 Сохранить черновик"
+                        Command="{Binding SaveDraftCommand}"
+                        HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
